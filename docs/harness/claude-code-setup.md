@@ -20,11 +20,15 @@ Check it worked with `claude --version`. The official install guide is at <https
 
 ## 2. Point Claude Code at the gateway
 
+**Every call on your key is traced, and the prompt is part of it.** Claude Code puts your working folder, your project files it reads and your own memory and settings into its prompts. So start it in an **empty folder**, with a **fresh `CLAUDE_CONFIG_DIR`** (the folder where Claude Code keeps its own settings and memory). Then none of your own files or notes are in a prompt, and the trace holds only what you do in this session.
+
 Set these in the terminal you'll work in, replacing the placeholders with the values you were given.
 
 macOS or Linux (bash or zsh):
 
 ```bash
+cd "$(mktemp -d)"                       # an empty folder for this session
+export CLAUDE_CONFIG_DIR="$(mktemp -d)" # a fresh Claude Code settings folder
 export ANTHROPIC_BASE_URL=<ENDPOINT>
 export ANTHROPIC_AUTH_TOKEN=<KEY>
 export ANTHROPIC_MODEL=<MODEL>
@@ -36,6 +40,9 @@ claude
 Windows (PowerShell):
 
 ```powershell
+$work = New-Item -ItemType Directory -Path (Join-Path $env:TEMP "claude-key-$([guid]::NewGuid())")   # an empty folder for this session
+Set-Location $work
+$env:CLAUDE_CONFIG_DIR = (New-Item -ItemType Directory -Path "$($work.FullName)-config").FullName    # a fresh Claude Code settings folder
 $env:ANTHROPIC_BASE_URL = "<ENDPOINT>"
 $env:ANTHROPIC_AUTH_TOKEN = "<KEY>"
 $env:ANTHROPIC_MODEL = "<MODEL>"
@@ -46,6 +53,7 @@ claude
 
 What each one does:
 
+- `cd` into a new empty folder, and `CLAUDE_CONFIG_DIR` pointing at a new empty folder, keep your own files, memory and settings out of the session. Put your work files in the empty folder yourself, only the ones you want in a prompt.
 - `ANTHROPIC_BASE_URL` sends Claude Code's requests to the gateway instead of the default service.
 - `ANTHROPIC_AUTH_TOKEN` is your key.
 - `ANTHROPIC_MODEL` is the model for your session. `ANTHROPIC_DEFAULT_HAIKU_MODEL` points Claude Code's small background requests at the same model, so they don't ask for one your key can't use.
@@ -69,4 +77,4 @@ If it doesn't work:
 
 ## 4. When you're done
 
-Close the terminal; the settings go with it. The key expires on its own a few hours after it was made.
+Close the terminal; the settings go with it. The two empty folders can be deleted. The key expires on its own a few hours after it was made.
