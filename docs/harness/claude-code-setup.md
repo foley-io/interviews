@@ -61,7 +61,7 @@ If it doesn't work:
 
 | What you see | What it usually means |
 |---|---|
-| `401` or "authentication" | The key is wrong, has expired, or was revoked. Check you copied all of it; ask for a new one if it expired. |
+| `401` or "authentication" | The key is wrong, has expired, or was revoked. Check you copied all of it; ask for a new one if it expired. Claude Code retries a `401` several times before it gives up, so this can take about a minute to show. |
 | `403` or "not allowed" for a model | Your key can't use that model. Check `<MODEL>` is exactly the name you were given. |
 | `429` | Too many requests at once. Wait a moment and try again. |
 | "budget" or "spend" exceeded | The key reached its spending cap. Ask your interviewer. |
